@@ -15,9 +15,9 @@ A full-stack platform that makes every layer of an enterprise agentic system vis
 |---------|-------|--------|
 | Ep 1 | AI Gateway — auth, policy, audit | ✅ Live |
 | Ep 2 | Agent Planner — ReAct loop, tool selection | ✅ Live |
-| Ep 3 | Knowledge Layer — hybrid retrieval | 🔜 Building |
-| Ep 4 | Agent Memory | 🔜 Planned |
-| Ep 5 | Enterprise Tools — real MCP calls | 🔜 Planned |
+| Ep 3 | Knowledge Layer — hybrid retrieval | ✅ Live |
+| Ep 4 | Agent Memory | ✅ Live |
+| Ep 5 | Enterprise Tools — real MCP calls | 🔜 Building |
 | Ep 6 | Model Router | 🔜 Planned |
 | Ep 7 | Orchestration | 🔜 Planned |
 | Ep 8 | Observability & Governance | 🔜 Planned |
