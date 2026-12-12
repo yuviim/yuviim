@@ -1,79 +1,60 @@
-## Yuvaraj M — Enterprise AI Architect
+# Yuvaraj Muniyandi
 
-I design and build enterprise AI systems. Not prototypes — the full stack: gateway, agent layer, data federation, knowledge retrieval, and governance.
+Enterprise AI architect with 18 years in enterprise architecture, and a founding member of the Exasol India team in Chennai.
 
-Most AI demos stop at the model. I build what comes before and after it.
+I build enterprise AI systems end to end: the gateway in front of the model, the agent layer, data federation across databases, retrieval and governance. Every project below runs, and each README explains the trade-offs I made and why.
 
-### What I'm building
+## Featured projects
 
-**NexusIQ — Enterprise AI Architecture Simulator**
-A full-stack platform that makes every layer of an enterprise agentic system visible and interactive.
+### NexusRetail: multi-tenant SaaS on AWS
+An inventory and order management platform with an AI invoice reconciliation pipeline, built and operated in a real AWS account.
+- Two-AZ VPC, ECS Fargate behind an ALB, RDS Postgres in private subnets, all defined in Terraform
+- Cognito sign-in with tenant-scoped access
+- Textract invoice extraction, fuzzy purchase order matching and a human review step
+- AWS WAF tuned against real false positives, and two GitHub Actions CI/CD pipelines
 
-→ [github.com/yuviim/nexusiq](https://github.com/yuviim/nexusiq)
+[Code](https://github.com/yuviim/nexusretail) · [Live app](https://app.nexusretail.yuvarajai.com) · [Architecture walkthrough](https://youtu.be/K_kagA2orUU)
 
-**NexusRetail — End-to-End AWS Retail Platform**
-A multi-tenant inventory and order-management platform with AI invoice reconciliation, designed, deployed, and operated solo in a real AWS account — not just architected on paper.
+### FirstPass: healthcare claim denial prevention on Exasol
+Scores every claim before it is submitted, so denials are prevented instead of appealed. The models run inside the database, so claim data never leaves it.
+- XGBoost, LightGBM and scikit-learn models as in-database Python UDFs, tracked in MLflow and benchmarked at 10 million claims
+- X12 837P and 835 file import, CARC and RARC denial codes, ICD-10 and CPT, FHIR R4
+- Kafka streaming and Postgres EHR federation into Exasol
+- Plain-English questions answered through the Exasol MCP server, with patient data out of reach
 
-- VPC network isolation across two AZs, ECS Fargate behind an ALB, RDS Postgres in a private subnet
-- Cognito auth with tenant-scoped access
-- Textract-based invoice extraction with fuzzy PO matching and human-in-the-loop review
-- AWS WAF tuned from real false positives, two independent GitHub Actions CI/CD pipelines
+[Code](https://github.com/yuviim/claim-denial-prevention-engine)
 
-→ [github.com/yuviim/nexusretail](https://github.com/yuviim/nexusretail)
+### NexusIQ: enterprise agentic AI reference architecture
+A full-stack platform that makes every layer of an enterprise AI agent visible and working: gateway, planner, tools, federation across Exasol, Snowflake and MySQL, retrieval and audit. It is also the basis of my YouTube series, Building Enterprise Agentic AI Systems.
 
-**Convoy — Fleet Re-Optimization on Exasol Personal**
-A local-first fleet re-optimization demo — no cloud account required. Closing a road triggers a real in-database re-optimization UDF; live vehicle position is federated from MongoDB into Exasol through a Virtual Schema.
+[Code](https://github.com/yuviim/nexusiq)
 
-- In-database re-optimization UDF (Hungarian algorithm via scipy)
-- Live MongoDB → Exasol federation via exasol-mongodb-vs
-- XGBoost demand model trained on real NYC TLC trip data
-- Leaflet frontend with live OSRM road-following routes, plus a schema-scaffolded analytics dashboard
+### Convoy: fleet re-optimization on Exasol
+Close a road on the map and an in-database UDF reassigns the fleet. Live vehicle positions come from MongoDB through an Exasol Virtual Schema, and an XGBoost model trained on NYC taxi data drives rebalancing.
 
-→ [github.com/yuviim/convoy](https://github.com/yuviim/convoy)
+[Code](https://github.com/yuviim/convoy)
 
-**FirstPass — Claim Denial Prevention Engine on Exasol Personal**
-A local-first healthcare claims platform that scores every claim *before* it is submitted, so denials are prevented instead of appealed. The ML runs inside the database; the claims are never shipped out to a model service.
+Diagrams, demos and write-ups for each project are on [yuvarajai.com](https://yuvarajai.com).
 
-- Denial-risk, prior-auth and coding-accuracy models (XGBoost, LightGBM, scikit-learn) as in-database Python UDFs, served from BucketFS and tracked in MLflow — benchmarked at 10M claims
-- Real healthcare standards: X12 5010 837P/835 file import, CARC/RARC denial codes, ICD-10/CPT, FHIR R4 with SMART Backend Services
-- Real CMS reference data: NCCI procedure-to-procedure edits as a pre-submit guardrail, and Transparency in Coverage denial benchmarks
-- EHR federation from Postgres and Kafka streaming into Exasol; a Dash app with Billing Manager, Coder and CFO views; Claude-drafted appeal letters with no PHI sent to the LLM
+## Exasol work
+What I build in my Exasol role lives on my work account, [yuvi-ex](https://github.com/yuvi-ex). That includes persona-metrics, a Claude Code skill that builds a live Exasol dashboard from a role such as "CFO" instead of a list of metrics.
 
-→ [github.com/yuviim/claim-denial-prevention-engine](https://github.com/yuviim/claim-denial-prevention-engine)
+## Stack
+- **Agents:** LangGraph, LangChain, FastMCP, Anthropic Claude, OpenAI
+- **Data:** Exasol, Snowflake, PostgreSQL, MySQL, MongoDB, Kafka, ChromaDB, S3 and Parquet
+- **ML:** XGBoost, LightGBM, scikit-learn, MLflow
+- **Apps:** Python, FastAPI, Flask, React, Next.js, Plotly Dash
+- **Cloud:** AWS, Azure, Terraform, GitHub Actions
 
-Architecture, trade-offs, and demos → [yuvarajai.com/independent-projects](https://yuvarajai.com/independent-projects)
+## How I build
+I use Claude Code as a pair programmer. The architecture, the cloud design and the trade-offs are my own, and I'm happy to walk through any part of these repos.
 
-### Stack I work with
+## Writing and video
+- [YouTube](https://youtube.com/@yuvarajm): enterprise AI and data platforms, explained one layer at a time
+- [LinkedIn](https://linkedin.com/in/yuvaraj-m): architecture notes and project updates
 
-**Agent layer** — LangGraph · FastMCP · LangChain
-**Data** — Exasol · Snowflake · MySQL · MongoDB · PostgreSQL · Kafka · ChromaDB · S3/Parquet
-**ML** — XGBoost · LightGBM · scikit-learn · MLflow
-**Backend** — FastAPI · Python
-**Frontend** — React · Vite · Plotly Dash
-**Cloud & Infra** — AWS · Azure · Terraform
-**Auth** — Azure AD SSO · MSAL · Cognito
-**Models** — Anthropic Claude · OpenAI
+## Background
+Before Exasol I worked on AI platforms, data pipelines and enterprise architecture at Accenture, EXL, Crayon Data, Applied Data Finance and Maveric Systems.
 
-### Other work
-
-- **yuvi-multiagent-architect** — multi-agent coordination patterns
-- **CompanyMatchingAgent** — agent that matches companies against criteria using live data
-- **NewsletterAgent** — autonomous content agent
-- **RagChatbot** — RAG pipeline over enterprise documents
-- **ai-system-design-portfolio** — system design work
-
-### Writing & content
-
-I document what I build — architecture decisions, trade-offs, what broke and why.
-
-- 📺 **YouTube** — Yuvaraj: AI & Data Platforms — distributed query systems, data federation, RAG pipelines, AI execution models, lakehouse platforms, and enterprise AI systems, broken down
-- 💼 **LinkedIn** — Yuvaraj M — architecture posts
-- ✍️ **Medium** — deep-dive articles for each episode
-
-### Background
-
-Senior ML Architect at Exasol. Previously built AI platforms, data pipelines, and ML systems across banking, retail, and enterprise software.
-
-Based in India. Open to enterprise AI architect roles in Europe.
-
-I build things that work, document why they work that way, and make the architecture visible. That's the whole idea.
+## Contact
+Happy to talk about enterprise AI architecture. Message me on [LinkedIn](https://linkedin.com/in/yuvaraj-m).
